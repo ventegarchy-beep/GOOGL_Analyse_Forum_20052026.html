@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GOOGL · Alphabet Class A — Analyse Forum 20/05/2026</title>
+<style>
+:root{
+  --acc:#22d3ee;
+  --acc2:#06b6d4;
+  --acc3:#0e7490;
+  --bg:#0d1117;
+  --bg2:#161b22;
+  --bg3:#1c2333;
+  --bg4:#21262d;
+  --border:#30363d;
+  --txt:#e6edf3;
+  --txt2:#8892b8;
+  --txt3:#546080;
+  --green:#22c55e;
+  --red:#f87171;
+  --orange:#fb923c;
+  --yellow:#facc15;
+  --violet:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;font-size:15px}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+a{color:var(--acc);text-decoration:none}
+
+/* LAYOUT */
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px}
+
+/* TICKER BADGE */
+.ticker-bar{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--acc3);border-radius:8px;padding:10px 16px;font-size:.78rem;color:var(--txt2);margin-bottom:18px;letter-spacing:.03em;line-height:1.7}
+.ticker-bar strong{color:var(--acc)}
+
+/* TITRE */
+h1.company{font-size:2.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:4px}
+h1.company .first{color:var(--acc)}
+
+/* SOUS-TITRE */
+.sub{color:var(--txt2);font-size:.85rem;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sub span{display:inline-flex;align-items:center;gap:4px}
+.sub .pill{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:.77rem}
+.sub .pill.rsi{border-color:var(--orange);color:var(--orange)}
+.sub .pill.macd{border-color:var(--green);color:var(--green)}
+
+/* SEP + TAGLINE */
+.sep{height:1px;background:linear-gradient(90deg,var(--acc),transparent);margin:16px 0}
+.tagline{font-size:.9rem;color:var(--txt2);margin-bottom:20px;font-style:italic;border-left:3px solid var(--acc);padding-left:12px}
+
+/* COURS ROW */
+.cours-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:18px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px}
+.cours-val{font-size:2.4rem;font-weight:700;color:var(--txt)}
+.cours-badge{font-size:1rem;padding:4px 12px;border-radius:6px;font-weight:700}
+.cours-badge.neg{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+.cours-badge.pos{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.cours-meta{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.meta-tag{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:3px 10px;font-size:.75rem;color:var(--txt2)}
+.meta-tag strong{color:var(--txt)}
+
+/* INDICATEURS */
+.ind-block{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:16px;font-size:.82rem;color:var(--txt2)}
+.ind-line{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px}
+.ind-line:last-child{margin-bottom:0}
+.ind-line span{white-space:nowrap}
+.ind-line .hl{color:var(--txt)}
+.ind-line .acc{color:var(--acc)}
+.ind-line .grn{color:var(--green)}
+.ind-line .org{color:var(--orange)}
+.ind-line .red{color:var(--red)}
+.ind-line .yel{color:var(--yellow)}
+
+/* FIBCONSO */
+.fibconso{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.fctag{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;text-align:center;font-size:.82rem}
+.fctag .label{color:var(--txt2);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.fctag .val{font-weight:700;font-size:1rem;color:var(--acc)}
+
+/* SITBOX */
+.sitbox{background:linear-gradient(135deg,var(--bg3) 0%,#0c1a26 100%);border:1px solid var(--acc3);border-left:4px solid var(--acc);border-radius:10px;padding:20px 22px;margin-bottom:24px}
+.sitbox .sit-num{font-size:2.1rem;font-weight:800;color:var(--acc);margin-bottom:4px}
+.sitbox .sit-title{font-size:1rem;font-weight:600;color:var(--txt);margin-bottom:10px}
+.sitbox p{color:var(--txt2);font-size:.86rem;line-height:1.7}
+
+/* SECTION HEADERS */
+.section{margin-bottom:28px}
+.section h2{font-size:1rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--acc3),transparent)}
+
+/* ALERTES */
+.alerts{display:flex;flex-direction:column;gap:8px}
+.alert{border-radius:7px;padding:11px 14px;font-size:.83rem;line-height:1.6;border-left:3px solid}
+.alert.pos{background:rgba(34,197,94,.07);border-color:var(--green);color:#bbf7d0}
+.alert.neu{background:rgba(34,211,238,.07);border-color:var(--acc);color:#a5f3fc}
+.alert.att{background:rgba(250,204,21,.07);border-color:var(--yellow);color:#fef08a}
+.alert.warn{background:rgba(251,146,60,.07);border-color:var(--orange);color:#fed7aa}
+.alert.danger{background:rgba(248,113,113,.07);border-color:var(--red);color:#fecaca}
+.alert strong{display:block;margin-bottom:3px;font-size:.88rem}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.kpi{min-width:0;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.kpi .kpi-label{font-size:.71rem;color:var(--txt2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.kpi .kpi-val{font-size:1.15rem;font-weight:700;color:var(--txt)}
+.kpi .kpi-sub{font-size:.73rem;color:var(--txt2);margin-top:3px}
+.kpi .kpi-val.acc{color:var(--acc)}
+.kpi .kpi-val.grn{color:var(--green)}
+.kpi .kpi-val.red{color:var(--red)}
+.kpi .kpi-val.org{color:var(--orange)}
+.kpi .kpi-val.yel{color:var(--yellow)}
+
+/* TABLEAU PRÉSENTATION */
+.prod-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.prod-table th{background:var(--bg3);color:var(--acc);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;padding:9px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.prod-table td{padding:9px 12px;border-bottom:1px solid var(--bg3);color:var(--txt2)}
+.prod-table td:first-child{color:var(--txt);font-weight:600}
+.prod-table tr:last-child td{border-bottom:none}
+.prod-table tr:hover td{background:var(--bg3)}
+.badge-pill{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:600}
+.bp-grn{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.2)}
+.bp-acc{background:rgba(34,211,238,.1);color:var(--acc);border:1px solid rgba(34,211,238,.2)}
+.bp-org{background:rgba(251,146,60,.1);color:var(--orange);border:1px solid rgba(251,146,60,.2)}
+.bp-yel{background:rgba(250,204,21,.1);color:var(--yellow);border:1px solid rgba(250,204,21,.2)}
+.bp-red{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:20px}
+.timeline::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:14px;padding-left:18px}
+.tl-item::before{content:'';position:absolute;left:-16px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg3);border:2px solid var(--border)}
+.tl-item.done::before{background:var(--green);border-color:var(--green)}
+.tl-item.key::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 8px var(--acc)}
+.tl-item.now::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 8px var(--orange)}
+.tl-item.next::before{background:var(--violet);border-color:var(--violet)}
+.tl-item.fut::before{background:var(--bg3);border-color:var(--txt3)}
+.tl-date{font-size:.73rem;color:var(--txt2);margin-bottom:2px}
+.tl-title{font-size:.87rem;font-weight:600;color:var(--txt)}
+.tl-desc{font-size:.78rem;color:var(--txt2)}
+
+/* FIBONACCI */
+.fibwrap{display:flex;flex-direction:column;gap:8px}
+.fib-row{display:grid;grid-template-columns:70px 90px 1fr 80px;align-items:center;gap:8px;font-size:.8rem}
+.fib-pct{color:var(--txt2);font-size:.73rem}
+.fib-price{color:var(--txt);font-weight:600}
+.fib-bar-wrap{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.fib-bar{height:100%;border-radius:3px}
+.fib-lbl{color:var(--txt2);font-size:.73rem;text-align:right}
+.fib-row.current .fib-price{color:var(--orange)}
+.fib-row.current .fib-pct{color:var(--orange)}
+
+/* CONSENSUS */
+.agrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.acard{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 10px;text-align:center}
+.acard .ac-num{font-size:1.6rem;font-weight:800;margin-bottom:4px}
+.acard .ac-lbl{font-size:.72rem;color:var(--txt2);text-transform:uppercase;letter-spacing:.06em}
+.cbox{background:var(--bg3);border:1px solid var(--acc3);border-radius:8px;padding:16px;font-size:.84rem;color:var(--txt2);line-height:1.7}
+.cbox .ctitle{font-size:.95rem;font-weight:700;color:var(--acc);margin-bottom:8px}
+
+/* RISQUES */
+.risk-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.risk-table th{background:var(--bg3);color:var(--txt2);font-size:.73rem;text-transform:uppercase;letter-spacing:.07em;padding:9px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.risk-table td{padding:9px 12px;border-bottom:1px solid var(--bg3);vertical-align:top}
+.risk-table td:first-child{color:var(--txt);font-weight:600;width:22%}
+.risk-table td:nth-child(2){color:var(--txt2);width:16%}
+.risk-table td:nth-child(3){width:14%}
+.risk-table td:last-child{color:var(--txt2);font-size:.78rem}
+.risk-table tr:last-child td{border-bottom:none}
+.niv{font-size:.71rem;font-weight:700;padding:2px 8px;border-radius:4px}
+.niv-h{background:rgba(248,113,113,.15);color:var(--red)}
+.niv-m{background:rgba(250,204,21,.15);color:var(--yellow)}
+.niv-l{background:rgba(34,197,94,.15);color:var(--green)}
+
+/* AVIS PERSO */
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px}
+.score-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.score-circle{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--acc) calc(75% * 3.6deg * 1), var(--bg3) 0);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;color:var(--acc);border:3px solid var(--acc3)}
+.score-txt .score-num{font-size:2rem;font-weight:800;color:var(--acc)}
+.score-txt .score-max{font-size:1rem;color:var(--txt2)}
+.score-txt .score-verdict{font-size:.83rem;color:var(--txt2)}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.pro-block,.con-block{background:var(--bg3);border-radius:7px;padding:14px}
+.pro-block h4{color:var(--green);font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.con-block h4{color:var(--red);font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.pro-block li,.con-block li{color:var(--txt2);font-size:.81rem;margin-bottom:5px;padding-left:14px;position:relative;list-style:none}
+.pro-block li::before{content:'✓';position:absolute;left:0;color:var(--green);font-size:.75rem}
+.con-block li::before{content:'✗';position:absolute;left:0;color:var(--red);font-size:.75rem}
+.conclu{background:var(--bg3);border-left:3px solid var(--acc);border-radius:0 7px 7px 0;padding:14px;font-size:.85rem;color:var(--txt2);line-height:1.7;margin-bottom:14px}
+.levels{display:flex;flex-wrap:wrap;gap:8px}
+.lv{padding:5px 14px;border-radius:6px;font-size:.8rem;font-weight:600}
+.lv-buy{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+.lv-tp{background:rgba(34,211,238,.1);color:var(--acc);border:1px solid rgba(34,211,238,.2)}
+.lv-sl{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2)}
+.lv-sup{background:rgba(250,204,21,.1);color:var(--yellow);border:1px solid rgba(250,204,21,.2)}
+
+/* FOOTER */
+.footer{margin-top:32px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px;font-size:.75rem;color:var(--txt2)}
+.footer .src-title{color:var(--acc);font-size:.78rem;font-weight:600;margin-bottom:8px}
+.footer ul{padding-left:16px;margin-bottom:12px}
+.footer ul li{margin-bottom:3px}
+.footer .npc{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:.72rem;color:var(--txt3);line-height:1.6;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. TICKER BADGE -->
+<div class="ticker-bar">
+  <strong>GOOGL · ALPHABET CLASS A</strong> — Moteur de recherche mondial (90% market share), Google Cloud (+63% Q1'26), YouTube, Waymo, Gemini AI · CA Q1 2026 : <strong>109,9 Mds $</strong> (+22%) · Backlog Cloud : <strong>462 Mds $</strong> · Consensus : <strong>Strong Buy</strong> · Objectif moyen : <strong>427,89 $</strong> · RSI : <strong>69,84</strong> · MACD ZL : <strong>+7,44</strong>
+</div>
+
+<!-- 2. TITRE -->
+<h1 class="company"><span class="first">A</span>lphabet · <span style="color:var(--acc2)">Google</span></h1>
+
+<!-- 3. SOUS-TITRE -->
+<div class="sub">
+  <span>📅 <strong>20/05/2026</strong> · 07h30</span>
+  <span>⏱ Timeframe : <strong>1S (Hebdo)</strong></span>
+  <span class="pill rsi">RSI(14) : 69,84</span>
+  <span class="pill macd">MACD ZL : +7,44</span>
+  <span>Source : ProRealTime · Boursorama</span>
+</div>
+
+<!-- 4. SÉPARATEUR + TAGLINE -->
+<div class="sep"></div>
+<div class="tagline">Alphabet Inc. est la maison-mère de Google, leader mondial du moteur de recherche, de la publicité digitale, du cloud IA (Google Cloud), de YouTube et de ses paris technologiques (Waymo, Wing). Cotée au NASDAQ sous les tickers GOOGL et GOOG.</div>
+
+<!-- 5. COURS ROW -->
+<div class="cours-row">
+  <div>
+    <div style="font-size:.75rem;color:var(--txt2);margin-bottom:2px">Cours (EUR · PRT)</div>
+    <div class="cours-val">387,66 €</div>
+  </div>
+  <div class="cours-badge neg">▼ −2,34 %</div>
+  <div class="cours-meta">
+    <div class="meta-tag">Ticker <strong>GOOGL</strong></div>
+    <div class="meta-tag">Marché <strong>NASDAQ</strong></div>
+    <div class="meta-tag">Cap. <strong>~2 350 Mds $</strong></div>
+    <div class="meta-tag">PEA <strong>Non éligible</strong></div>
+    <div class="meta-tag">SRD <strong>Possible</strong></div>
+    <div class="meta-tag">Dividende <strong>0,22 $/trim</strong></div>
+  </div>
+</div>
+
+<!-- 6. INDICATEURS -->
+<div class="ind-block">
+  <div class="ind-line">
+    <span>📅 <span class="hl">20/05/2026 · 07h30</span></span>
+    <span>Timeframe : <span class="acc">Hebdomadaire (1S)</span></span>
+    <span>RSI(14) : <span class="org">69,84</span> — Zone haute, pré-suracheté</span>
+    <span>MACD Zéro Lag : <span class="grn">+7,44</span> — Signal haussier positif</span>
+  </div>
+  <div class="ind-line">
+    <span>ATH : <span class="acc">401,28 €</span></span>
+    <span>Distance ATH : <span class="org">−3,4 %</span></span>
+    <span>52 sem. (USD) : <span class="hl">162,00 $ → 408,61 $</span></span>
+    <span>Volume semaine : <span class="hl">66,4 M</span></span>
+  </div>
+  <div class="ind-line">
+    <span>Position Ichimoku : <span class="grn">Au-dessus du nuage (haussier)</span></span>
+    <span>BB(20,2) : <span class="org">Bande haute — tension acheteur</span></span>
+    <span>SMA(20) : <span class="grn">↗ Bull</span></span>
+    <span>SMA(50/100) : <span class="grn">↗ Toutes supports</span></span>
+  </div>
+</div>
+
+<!-- 7. FIBCONSO -->
+<div class="fibconso">
+  <div class="fctag">
+    <div class="label">Position Fibonacci</div>
+    <div class="val">≈ 88,6 % — 100 %</div>
+    <div style="color:var(--txt2);font-size:.75rem;margin-top:4px">Entre extension 88,6% et ATH</div>
+  </div>
+  <div class="fctag">
+    <div class="label">Signal Technique</div>
+    <div class="val" style="color:var(--orange)">RSI Pré-suracheté</div>
+    <div style="color:var(--txt2);font-size:.75rem;margin-top:4px">MACD + · Tendance haussière intacte</div>
+  </div>
+  <div class="fctag">
+    <div class="label">Consensus Analystes</div>
+    <div class="val" style="color:var(--green)">Strong Buy</div>
+    <div style="color:var(--txt2);font-size:.75rem;margin-top:4px">63 analystes · Objectif 427,89 $</div>
+  </div>
+</div>
+
+<!-- 8. SITBOX -->
+<div class="sitbox">
+  <div class="sit-num">+109,9 Mds $ CA Q1</div>
+  <div class="sit-title">Momentum IA exceptionnel — Le lendemain de Google I/O 2026</div>
+  <p>
+    Alphabet s'analyse au lendemain de <strong>Google I/O 2026</strong> (keynote 19 mai), avec des annonces majeures : <strong>Gemini Spark</strong> (agent IA 24h/24), lunettes connectées intelligentes, Android 17, Googlebooks et abonnement AI Ultra à 100 $/mois. Ce catalyseur positif s'inscrit dans le sillage de résultats Q1 2026 exceptionnels : <strong>CA +22 % à 109,9 Mds $</strong>, Google Cloud franchit pour la première fois <strong>20 Mds $</strong> avec une croissance de +63 %, et un backlog Cloud quasi doublé à <strong>462 Mds $</strong>. Sur le graphique hebdomadaire PRT, le prix s'est rapproché de l'ATH à 401,28 € avant une correction de −2,34 % today — classique "sell the news" post-I/O ou pression générale. Le RSI à 69,84 signale une zone de surchauffe à surveiller, mais la tendance de fond reste largement haussière avec MACD Zéro Lag positif à +7,44 et prix au-dessus de tous les moyennes mobiles. Le principal risque à court terme reste la valorisation tendue et les procédures antitrust (appel DOJ Search + procédure AdX toujours pendante).
+  </p>
+</div>
+
+<!-- 9. ALERTES -->
+<div class="section">
+  <h2>🚦 Alertes & Points de vigilance</h2>
+  <div class="alerts">
+    <div class="alert pos">
+      <strong>🟢 Q1 2026 exceptionnel — 11ème trimestre consécutif de croissance à deux chiffres</strong>
+      Revenus : 109,9 Mds $ (+22%), marge opérationnelle : 36,1% (+2pp). Google Cloud atteint 20 Mds $ pour la première fois en hausse de 63%. Backlog cloud quasi-doublé à 462 Mds $ (+YoY) — visibilité revenue exceptional sur 24 mois.
+    </div>
+    <div class="alert pos">
+      <strong>🟢 Google I/O 2026 (hier, 19 mai) — avalanche de catalyseurs IA</strong>
+      Lancement de Gemini Spark (agent 24h/24), tier AI Ultra à 100 $/mois, lunettes intelligentes connectées pour l'automne, Googlebooks (PC Android). Google positionne agressivement l'IA dans tous ses segments.
+    </div>
+    <div class="alert pos">
+      <strong>🟢 Google Cloud — moteur de croissance numéro 1 et montée en marge</strong>
+      Marge opérationnelle Cloud : 32,9% vs 17,8% un an plus tôt. Backlog 462 Mds $, dont +50% à convertir dans les 24 prochains mois. Alphabet est le seul fournisseur à proposer l'ensemble du stack IA enterprise (TPU + Gemini + sécurité Wiz).
+    </div>
+    <div class="alert pos">
+      <strong>🟢 Waymo — 500 000 trajets autonomes/semaine, valorisation 126 Mds $</strong>
+      En opération dans 11 villes US, Waymo a levé 16 Mds $ en externe. Un partenariat Lyft est attendu pour commercialisation en 2026. Optionnel non valorisé dans le cours actuel.
+    </div>
+    <div class="alert neu">
+      <strong>🔵 Dividende trimestriel relevé de +5 % à 0,22 $/action</strong>
+      Premier dividende de l'histoire d'Alphabet instauré en 2024. Hausse régulière signal de confiance du management. Yield faible (~0,2%) mais progression rapide.
+    </div>
+    <div class="alert neu">
+      <strong>🔵 TPUs Alphabet ouverts à d'autres clouds en 2026</strong>
+      Rupture stratégique : les puces maison d'Alphabet (TPU gen8 : 3x la puissance, 2x perf vs gen7) seront désormais louées à des clouds tiers. Revenus initialement faibles mais en forte montée en 2027 — nouvelle source de diversification.
+    </div>
+    <div class="alert neu">
+      <strong>🔵 Acquisition Wiz (mars 2026) — 32 Mds $ en cash</strong>
+      Plus grosse acquisition de l'histoire d'Alphabet. Wiz renforce Google Cloud sur la cybersécurité. Headwind de marges Cloud estimé à quelques points % sur le reste de 2026, absorption prévue à partir de 2027.
+    </div>
+    <div class="alert att">
+      <strong>🟡 RSI(14) à 69,84 — Zone pré-suracheté, risque de consolidation</strong>
+      Le RSI hebdomadaire approche 70. Historiquement, des RSI >70 ont précédé des consolidations de 5-10% sur GOOGL. Le MACD ZL positif à +7,44 confirme la force, mais une pause technique est plausible avant un nouveau test de l'ATH à 401 €.
+    </div>
+    <div class="alert att">
+      <strong>🟡 CapEx 2026 révisé à 180-190 Mds $ — Pression durable sur les marges</strong>
+      Amortissements en hausse de 38% (+21 Mds $) et dépenses énergie en progression. Alphabet a explicitement indiqué que le CapEx 2027 sera encore "significativement supérieur" à 2026. Risque de déception si la demande IA ralentit.
+    </div>
+    <div class="alert att">
+      <strong>🟡 BPA ajusté Q1 : 2,62 $ vs 2,63 $ attendu — quasi-miss sur l'ajusté</strong>
+      Le BPA GAAP de 5,11 $ inclut 37 Mds $ de plus-values sur titres non cotés (Waymo, Anthropic). Sans cet élément, léger miss. Les analystes surveilleront la progression organique des BPA en Q2.
+    </div>
+    <div class="alert warn">
+      <strong>⚠️ Antitrust Search — Appel DOJ en cours, risques comportementaux</strong>
+      Suite à la décision du juge Mehta (sept. 2025 — pas de cession de Chrome), le DOJ et 35 États font appel en demandant des mesures structurelles. Oral arguments attendus fin 2026/début 2027. Google a interjeté appel le 25 avril 2026. Risque de changements comportementaux (partage de données de recherche) pendant les 5 prochaines années.
+    </div>
+    <div class="alert warn">
+      <strong>⚠️ Antitrust AdTech — Décision sur la cession d'AdX attendue en 2026</strong>
+      Juge Brinkema (affaire publicité) : phase des remèdes en cours. Le DOJ demande la cession forcée de l'échange publicitaire AdX — décision pendante. Serait le premier démantèlement structurel forcé d'un acteur Big Tech aux États-Unis.
+    </div>
+  </div>
+</div>
+
+<!-- 10. KPI GRID -->
+<div class="section">
+  <h2>📊 Indicateurs clés</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Cours (EUR)</div>
+      <div class="kpi-val org">387,66 €</div>
+      <div class="kpi-sub">−2,34 % jour · 1S</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">ATH (EUR)</div>
+      <div class="kpi-val acc">401,28 €</div>
+      <div class="kpi-sub">Distance : −3,4 %</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">CA Q1 2026</div>
+      <div class="kpi-val grn">109,9 Mds $</div>
+      <div class="kpi-sub">+22 % YoY · 11ème trimestre</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Cloud Q1 2026</div>
+      <div class="kpi-val acc">20,0 Mds $</div>
+      <div class="kpi-sub">+63 % YoY · Premier 20 Mds $</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Backlog Cloud</div>
+      <div class="kpi-val grn">462 Mds $</div>
+      <div class="kpi-sub">Quasi-doublé QoQ</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Marge oper.</div>
+      <div class="kpi-val grn">36,1 %</div>
+      <div class="kpi-sub">+2 pp YoY · Record</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">BPA ajusté Q1</div>
+      <div class="kpi-val org">2,62 $</div>
+      <div class="kpi-sub">vs 2,63 $ attendu (−1 ct)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">BPA GAAP Q1</div>
+      <div class="kpi-val grn">5,11 $</div>
+      <div class="kpi-sub">+82 % YoY (incl. +values)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">RSI (14)</div>
+      <div class="kpi-val org">69,84</div>
+      <div class="kpi-sub">Proche surchauffe (seuil 70)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">MACD ZL</div>
+      <div class="kpi-val grn">+7,44</div>
+      <div class="kpi-sub">Signal haussier · Positif</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Objectif moyen</div>
+      <div class="kpi-val acc">427,89 $</div>
+      <div class="kpi-sub">63 analystes · +7,8 % upside</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">CapEx 2026</div>
+      <div class="kpi-val yel">180-190 Mds $</div>
+      <div class="kpi-sub">Révisé en hausse · 35,7 Mds Q1</div>
+    </div>
+  </div>
+</div>
+
+<!-- 11. PRÉSENTATION -->
+<div class="section">
+  <h2>🏢 Présentation & Segments</h2>
+  <p style="color:var(--txt2);font-size:.85rem;margin-bottom:12px;line-height:1.7">
+    Alphabet Inc. (NASDAQ : GOOGL / GOOG) est la holding créée en 2015 pour regrouper Google et ses filiales. Fondée en 1998 par Larry Page et Sergey Brin, la société emploie plus de 180 000 personnes dans le monde. Son cœur de métier repose sur la publicité digitale via Google Search (90% de part de marché mondial) et YouTube, complété par un segment Cloud en forte accélération grâce à l'IA. Alphabet développe également des "Other Bets" dont Waymo (voitures autonomes) et Wing (livraison par drone).
+  </p>
+  <table class="prod-table">
+    <thead>
+      <tr>
+        <th>Segment</th>
+        <th>CA Q1 2026</th>
+        <th>Croissance</th>
+        <th>Marge oper.</th>
+        <th>Catalyseur IA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Google Search & Pub</td>
+        <td>60,4 Mds $</td>
+        <td><span class="badge-pill bp-grn">+19 %</span></td>
+        <td>~40 %+</td>
+        <td>AI Overviews · AI Mode · Direct Offers</td>
+      </tr>
+      <tr>
+        <td>YouTube Ads</td>
+        <td>9,88 Mds $</td>
+        <td><span class="badge-pill bp-grn">+11 %</span></td>
+        <td>inclus Services</td>
+        <td>Gemini créa content · 200 M h/jour US</td>
+      </tr>
+      <tr>
+        <td>Google Subscriptions & Devices</td>
+        <td>12,38 Mds $</td>
+        <td><span class="badge-pill bp-grn">+19 %</span></td>
+        <td>inclus Services</td>
+        <td>350 M abonnés · Pixel 10a · Gemini App</td>
+      </tr>
+      <tr>
+        <td>Network (AdSense…)</td>
+        <td>~7,7 Mds $</td>
+        <td><span class="badge-pill bp-red">−4 %</span></td>
+        <td>faible</td>
+        <td>Sous pression structurelle</td>
+      </tr>
+      <tr>
+        <td>Google Cloud</td>
+        <td>20,03 Mds $</td>
+        <td><span class="badge-pill bp-acc">+63 %</span></td>
+        <td>32,9 %</td>
+        <td>Wiz sécurité · TPU gen8 · Backlog 462 Mds $</td>
+      </tr>
+      <tr>
+        <td>Other Bets (Waymo, Wing…)</td>
+        <td>0,41 Mds $</td>
+        <td><span class="badge-pill bp-red">−9 %</span></td>
+        <td>−2,1 Mds $ perte</td>
+        <td>Waymo : 500 K trajets/sem · 126 Mds val.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 12. CHRONOLOGIE -->
+<div class="section">
+  <h2>📅 Chronologie des événements clés</h2>
+  <div class="timeline">
+    <div class="tl-item done">
+      <div class="tl-date">Août 2024</div>
+      <div class="tl-title">Condamnation antitrust Search (Juge Mehta)</div>
+      <div class="tl-desc">Google déclaré monopole illégal dans la recherche générale (violation Sherman Act §2).</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-date">Sept. 2025</div>
+      <div class="tl-title">Remèdes Search — Pas de démantèlement Chrome</div>
+      <div class="tl-desc">Mesures comportementales uniquement : partage de données, fin des accords exclusifs. Le DOJ avait demandé la cession de Chrome — refusée. Google a fait appel.</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-date">Mars 2026</div>
+      <div class="tl-title">Clôture de l'acquisition Wiz — 32 Mds $ cash</div>
+      <div class="tl-desc">Plus grosse acquisition d'Alphabet. Wiz intégrée à Google Cloud pour la cybersécurité. Headwind marges Cloud S2 2026.</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-date">25 avril 2026</div>
+      <div class="tl-title">Google interjette appel de la décision Search</div>
+      <div class="tl-desc">Demande de suspension des mesures de partage de données le temps de l'appel. DOJ et 35 États avaient eux-mêmes fait appel en janvier pour demander plus de mesures structurelles.</div>
+    </div>
+    <div class="tl-item key">
+      <div class="tl-date">29 avril 2026</div>
+      <div class="tl-title">Résultats Q1 2026 — Beat exceptionnel</div>
+      <div class="tl-desc">CA 109,9 Mds $ (+22%), Cloud 20 Mds $ (+63%), BPA GAAP 5,11 $ (+82%). Dividende relevé à 0,22 $. CapEx guidé à 180-190 Mds $.</div>
+    </div>
+    <div class="tl-item now">
+      <div class="tl-date">19-20 mai 2026 ← MAINTENANT</div>
+      <div class="tl-title">Google I/O 2026 — Keynote hier</div>
+      <div class="tl-desc">Lancement Gemini Spark (agent 24/7), AI Ultra 100$/mois, lunettes intelligentes, Googlebooks, Android 17, Google Search "plus grande mise à jour en 30 ans". Journée de sessions développeurs aujourd'hui (20/05).</div>
+    </div>
+    <div class="tl-item next">
+      <div class="tl-date">T2 2026 (juillet ~)</div>
+      <div class="tl-title">Résultats Q2 2026 + Décision AdX attendue</div>
+      <div class="tl-desc">Surveiller la progression de la marge Cloud (impact Wiz), la croissance Search Q2 et la décision judiciaire sur la cession possible d'AdX (juge Brinkema).</div>
+    </div>
+    <div class="tl-item fut">
+      <div class="tl-date">T3-T4 2026</div>
+      <div class="tl-title">Lancement lunettes IA · Googlebooks · Argumentation appel antitrust</div>
+      <div class="tl-desc">Lancement commercial prévu des lunettes intelligentes (automne), Googlebooks. Calendrier d'audience appel antitrust Search (DC Circuit Court) — oral arguments T4 2026 / T1 2027.</div>
+    </div>
+    <div class="tl-item fut">
+      <div class="tl-date">2027</div>
+      <div class="tl-title">CapEx 2027 "significativement" supérieur à 2026</div>
+      <div class="tl-desc">Montée en puissance TPU gen8, data centers, nouveaux clouds clients. Potentielle monétisation Gemini app au-delà des abonnements.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 13. FIBONACCI -->
+<div class="section">
+  <h2>📐 Niveaux Fibonacci (PRT · 1S · 0% = creux · 100% = sommet)</h2>
+  <div style="font-size:.78rem;color:var(--txt2);margin-bottom:12px">Convention PRT : 0% = creux (support majeur ~224 €) · 100% = sommet ATH (401,28 €) · Cours actuel : 387,66 € ≈ entre ext. 88,6% et ATH</div>
+  <div class="fibwrap">
+    <div class="fib-row">
+      <div class="fib-pct">100 %</div>
+      <div class="fib-price">401,28 €</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:100%;background:var(--acc)"></div></div>
+      <div class="fib-lbl">ATH · Résistance majeure</div>
+    </div>
+    <div class="fib-row current">
+      <div class="fib-pct">≈ 93 %</div>
+      <div class="fib-price">387,66 € ← COURS</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:93%;background:var(--orange)"></div></div>
+      <div class="fib-lbl" style="color:var(--orange)">Zone haute · Pull-back</div>
+    </div>
+    <div class="fib-row">
+      <div class="fib-pct">78,6 %</div>
+      <div class="fib-price">~363 €</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:78.6%;background:var(--yellow)"></div></div>
+      <div class="fib-lbl">Support intermédiaire fort</div>
+    </div>
+    <div class="fib-row">
+      <div class="fib-pct">61,8 %</div>
+      <div class="fib-price">~331,20 €</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:61.8%;background:var(--violet)"></div></div>
+      <div class="fib-lbl">Support clé · Retracement</div>
+    </div>
+    <div class="fib-row">
+      <div class="fib-pct">50 %</div>
+      <div class="fib-price">~313 €</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:50%;background:var(--txt2)"></div></div>
+      <div class="fib-lbl">Médiane du range</div>
+    </div>
+    <div class="fib-row">
+      <div class="fib-pct">38,2 %</div>
+      <div class="fib-price">~277,58 €</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:38.2%;background:var(--txt3)"></div></div>
+      <div class="fib-lbl">Support secondaire</div>
+    </div>
+    <div class="fib-row">
+      <div class="fib-pct">23,6 %</div>
+      <div class="fib-price">~261,12 €</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:23.6%;background:var(--txt3)"></div></div>
+      <div class="fib-lbl">Zone d'achat profond</div>
+    </div>
+    <div class="fib-row">
+      <div class="fib-pct">0 %</div>
+      <div class="fib-price">~224,34 €</div>
+      <div class="fib-bar-wrap"><div class="fib-bar" style="width:5%;background:var(--green)"></div></div>
+      <div class="fib-lbl">Creux cycle · Support ultime</div>
+    </div>
+  </div>
+</div>
+
+<!-- 14. CONSENSUS ANALYSTES -->
+<div class="section">
+  <h2>🎯 Consensus analystes</h2>
+  <div class="agrid">
+    <div class="acard">
+      <div class="ac-num" style="color:var(--green)">26</div>
+      <div class="ac-lbl">Strong Buy</div>
+    </div>
+    <div class="acard">
+      <div class="ac-num" style="color:#4ade80">31</div>
+      <div class="ac-lbl">Buy</div>
+    </div>
+    <div class="acard">
+      <div class="ac-num" style="color:var(--yellow)">6</div>
+      <div class="ac-lbl">Hold</div>
+    </div>
+    <div class="acard">
+      <div class="ac-num" style="color:var(--txt2)">0</div>
+      <div class="ac-lbl">Underperform</div>
+    </div>
+    <div class="acard">
+      <div class="ac-num" style="color:var(--txt2)">0</div>
+      <div class="ac-lbl">Sell</div>
+    </div>
+  </div>
+  <div class="cbox">
+    <div class="ctitle">Synthèse consensus — Sources : S&P Global / Investing.com / TipRanks (données 16-20/05/2026)</div>
+    63 analystes couvrent GOOGL avec un consensus <strong style="color:var(--green)">Strong Buy</strong> unanime. L'objectif moyen sur 12 mois s'établit à <strong>427,89 $</strong> (+7,8 % par rapport au cours actuel), avec un objectif haut à <strong>515 $</strong> (+33 %) et un objectif bas à <strong>334,22 $</strong> (−14 %). Les révisions récentes sont haussières : après Q1 2026, le consensus a été relevé de ~382 $ à 427 $, intégrant une accélération Cloud plus forte qu'anticipé, la traction des TPU gen8 et la monétisation progressive de la recherche IA. Les principales réserves portent sur la valorisation élevée (P/E ~27x ajusté), la pression des amortissements liée au CapEx record, et l'incertitude antitrust sur l'AdTech. <strong>MarketBeat</strong> situe l'objectif moyen à 411 $, <strong>TipRanks</strong> à 426 $.
+  </div>
+</div>
+
+<!-- 15. RISQUES -->
+<div class="section">
+  <h2>⚠️ Matrice des risques</h2>
+  <table class="risk-table">
+    <thead>
+      <tr>
+        <th>Risque</th>
+        <th>Nature</th>
+        <th>Niveau</th>
+        <th>Commentaire</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Antitrust Search (appel)</td>
+        <td>Réglementaire</td>
+        <td><span class="niv niv-m">Moyen</span></td>
+        <td>Le juge a refusé le démantèlement de Chrome. L'appel (DC Circuit) n'aura probablement pas d'issue avant fin 2027. Risques comportementaux réels (partage de données) mais gérables.</td>
+      </tr>
+      <tr>
+        <td>Antitrust AdTech (AdX)</td>
+        <td>Réglementaire</td>
+        <td><span class="niv niv-h">Élevé</span></td>
+        <td>Décision sur la cession forcée d'AdX attendue en 2026. Serait le premier démantèlement structurel Big Tech US. Segment AdX = ~7-8 Mds $ de revenus annuels.</td>
+      </tr>
+      <tr>
+        <td>CapEx massif 2026-2027</td>
+        <td>Financier</td>
+        <td><span class="niv niv-m">Moyen</span></td>
+        <td>180-190 Mds $ en 2026 et "significativement supérieur" en 2027. Pression sur les marges via amortissements. Risque de déception si la demande IA ralentit.</td>
+      </tr>
+      <tr>
+        <td>Concurrence IA (ChatGPT, Copilot, Perplexity)</td>
+        <td>Compétitif</td>
+        <td><span class="niv niv-m">Moyen</span></td>
+        <td>Les agents IA peuvent menacer le modèle Search. Pour l'instant, Google répond efficacement avec AI Overviews et AI Mode — requêtes Search "à un niveau record" selon le management.</td>
+      </tr>
+      <tr>
+        <td>Gains sur titres non cotés</td>
+        <td>Comptable</td>
+        <td><span class="niv niv-l">Faible</span></td>
+        <td>37 Mds $ de plus-values (Waymo, Anthropic) ont boosté le BPA GAAP Q1. Hors ces éléments, BPA ajusté de 2,62 $ quasi-conforme au consensus. Volatile dans le temps.</td>
+      </tr>
+      <tr>
+        <td>Exposition macro / pub digitale</td>
+        <td>Économique</td>
+        <td><span class="niv niv-m">Moyen</span></td>
+        <td>90% du CA vient de la pub. En cas de récession, les budgets publicitaires sont parmi les premiers touchés. Segment Network (AdSense) déjà en baisse de −4%.</td>
+      </tr>
+      <tr>
+        <td>Régulation IA Europe</td>
+        <td>Réglementaire</td>
+        <td><span class="niv niv-l">Faible-Moyen</span></td>
+        <td>AI Mode non disponible en France. Discussions avec les autorités françaises. L'AI Act impose des contraintes sur les systèmes à haut risque. Retard de déploiement EU possible.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 16. AVIS PERSO -->
+<div class="section">
+  <h2>💡 Avis personnel & Niveaux</h2>
+  <div class="pc">
+    <div class="score-row">
+      <div class="score-circle">7,5</div>
+      <div class="score-txt">
+        <div><span class="score-num">7,5</span><span class="score-max"> / 10</span></div>
+        <div class="score-verdict">Fondamentaux solides · Technique tendue · Risques antitrust réels</div>
+      </div>
+    </div>
+    <div class="pros-cons">
+      <div class="pro-block">
+        <h4>✅ Points forts</h4>
+        <ul>
+          <li>Croissance Cloud +63 % — accélération spectaculaire</li>
+          <li>Backlog 462 Mds $ — visibilité revenue sur 2 ans</li>
+          <li>Position IA full-stack unique (TPU + Gemini + Cloud)</li>
+          <li>Google I/O 2026 hier — nouveaux produits IA forts</li>
+          <li>Marge opérationnelle 36,1 % — expansion continue</li>
+          <li>Waymo sous-évalué dans le cours (val. 126 Mds $)</li>
+          <li>MACD ZL positif · Au-dessus de tous les supports</li>
+          <li>Strong Buy massif (63 analystes, 0 Sell)</li>
+        </ul>
+      </div>
+      <div class="con-block">
+        <h4>⛔ Points faibles</h4>
+        <ul>
+          <li>RSI 69,84 — risque de consolidation technique</li>
+          <li>Procédure AdX : cession forcée possible en 2026</li>
+          <li>CapEx explosif — marges sous pression 2026-2027</li>
+          <li>BPA ajusté Q1 : quasi-miss (2,62 vs 2,63 $)</li>
+          <li>Wiz : headwind Cloud margins reste de 2026</li>
+          <li>P/E ~27x — valorisation tendue pour une mégacap</li>
+          <li>Network (AdSense) en baisse structurelle −4 %</li>
+          <li>−2,34 % aujourd'hui : "sell the news" post I/O</li>
+        </ul>
+      </div>
+    </div>
+    <div class="conclu">
+      <strong style="color:var(--acc)">Conclusion :</strong> Alphabet est fondamentalement dans l'une des meilleures positions de son histoire grâce à l'accélération IA dans chacun de ses segments. Le Google Cloud devient un moteur équivalent à Azure/AWS avec des marges qui explosent. Hier, le Google I/O 2026 a démontré la profondeur de l'offre IA. Techniquement cependant, le RSI hebdo à 69,84 et le cours à −3,4 % de l'ATH signalent une zone de surchauffe. La correction de −2,34 % aujourd'hui est probablement un "sell the news" normal après l'I/O. <strong>Le biais reste haussier à moyen terme</strong>, avec un objectif consensus à 427 $ (+7,8 %). Le vrai risque binaire reste la décision sur AdX : une cession forcée serait un choc à court terme. À suivre avec un stop large pour tolérer la volatilité. <em>Score 7,5/10 : excellent dossier long terme, achat sur repli préférable au cours actuel.</em>
+    </div>
+    <div class="levels">
+      <div class="lv lv-buy">🟢 Achat intéressant : 360-370 €</div>
+      <div class="lv lv-buy">🟢 Renforcement : 340-350 € (Fib 78,6 %)</div>
+      <div class="lv lv-tp">🔵 TP1 : 401 € (ATH)</div>
+      <div class="lv lv-tp">🔵 TP2 : 420-430 € (obj. consensus)</div>
+      <div class="lv lv-sup">🟡 Support clé : 363 € (Fib 78,6 %)</div>
+      <div class="lv lv-sup">🟡 Support fort : 331 € (Fib 61,8 %)</div>
+      <div class="lv lv-sl">🔴 Stop large : <330 €</div>
+    </div>
+  </div>
+</div>
+
+<!-- 17. FOOTER -->
+<div class="footer">
+  <div class="src-title">📚 Sources vérifiées</div>
+  <ul>
+    <li>ProRealTime v4.17.0 — Graphique GOOGL 1S, RSI(14), MACD ZL(12,26,9) · 20/05/2026 07h30</li>
+    <li>Boursorama — Page GOOGL · Cours 387,6600 € · Consensus Boursorama au 19/05/2026</li>
+    <li>Alphabet Inc. — Communiqué Q1 2026 (SEC Edgar) · 29/04/2026</li>
+    <li>CNBC / Motley Fool / 9to5Google — Analyse résultats Q1 2026 · 29/04/2026</li>
+    <li>Alphabet Blog — Keynote CEO Sundar Pichai Q1 2026 · 29/04/2026</li>
+    <li>Tom's Guide / Android Central — Google I/O 2026 live · 19-20/05/2026</li>
+    <li>Investing.com / StockAnalysis / MarketBeat / TipRanks — Consensus analystes · Mai 2026</li>
+    <li>Simply Wall St — Révisions EPS et objectifs · Semaine du 13/05/2026</li>
+    <li>Tech-Insider.org / Phemex / La-rem.eu / AAF — Dossier antitrust DOJ vs Google</li>
+    <li>Alpha Spread — Transcript call Q1 2026</li>
+  </ul>
+  <div class="npc">
+    ⚠️ <strong>Avertissement — NPC (Ni Publicité, ni Conseil) :</strong> Cette analyse est réalisée à titre personnel et informatif dans le cadre d'un forum d'investissement. Elle ne constitue pas un conseil en investissement, une recommandation d'achat ou de vente, ni une sollicitation financière de quelque nature que ce soit. Tout investissement en bourse comporte des risques de perte en capital, y compris totale. Les performances passées ne préjugent pas des performances futures. L'auteur peut détenir des positions sur les titres mentionnés. Consultez un conseiller financier agréé avant toute décision d'investissement. Données au 20/05/2026 · 07h30 CET.
+  </div>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>
